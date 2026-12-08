@@ -1,0 +1,9 @@
+/* responsive.css: Phone/tablet rules. Must load LAST */
+@media(max-width:900px){
+    .tracker-table th:nth-child(3),.tracker-table td:nth-child(3){display:none;}
+    .hamburger{display:flex;}
+    .nav-links,.nav-cta{display:none;}
+    .form-row{grid-template-columns:1fr;}
+    .hero-stats{gap:1.5rem;}
+    .footer-top{flex-direction:column;}
+  }

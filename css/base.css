@@ -1,0 +1,12 @@
+/* base.css: Reset, colors, fonts, page switching */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#1A56DB;--blue-dark:#1140A8;--blue-light:#EBF1FF;--blue-mid:#3B6FE8;
+  --white:#FFFFFF;--off:#F7F9FF;--text:#0D1B3E;--muted:#6B7A99;--border:#D8E3FF;
+  --radius:14px;--shadow:0 4px 24px rgba(26,86,219,0.10);
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);font-size:16px;}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;}
+
+.page{display:none;min-height:calc(100vh - 64px);}
+.page.active{display:block;}

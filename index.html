@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CampusEdge — College Job Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/nav.css"/>
+<link rel="stylesheet" href="css/home.css"/>
+<link rel="stylesheet" href="css/jobs.css"/>
+<link rel="stylesheet" href="css/forms.css"/>
+<link rel="stylesheet" href="css/forum.css"/>
+<link rel="stylesheet" href="css/tracker.css"/>
+<link rel="stylesheet" href="css/notifications.css"/>
+<link rel="stylesheet" href="css/employer.css"/>
+<link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Campus<span>Edge</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+      <li><a href="#" onclick="showPage('opportunities',this)">Opportunities</a></li>
+      <li><a href="#" onclick="showPage('apply',this)">Apply</a></li>
+      <li><a href="#" onclick="showPage('forum',this)">Forum</a></li>
+      <li><a href="#" onclick="showPage('tracker',this)">My Applications</a></li>
+      <li><a href="#" onclick="showPage('employer',this)">Employer</a></li>
+    </ul>
+    <a href="#" class="nav-cta" onclick="showPage('apply',null);return false;">Apply Now</a>
+    <button class="notif-bell" onclick="toggleNotif()" title="Notifications">🔔<span class="notif-dot show" id="notifDot"></span></button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home',null);toggleMenu();return false;">Home</a>
+    <a href="#" onclick="showPage('opportunities',null);toggleMenu();return false;">Opportunities</a>
+    <a href="#" onclick="showPage('apply',null);toggleMenu();return false;">Apply</a>
+    <a href="#" onclick="showPage('forum',null);toggleMenu();return false;">Forum</a>
+    <a href="#" onclick="showPage('tracker',null);toggleMenu();return false;">My Applications</a>
+    <a href="#" onclick="showPage('employer',null);toggleMenu();return false;">Employer Dashboard</a>
+    <a href="#" onclick="toggleNotif();toggleMenu();return false;">🔔 Notifications</a>
+  </div>
+</nav>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <h4>🔔 Notifications</h4>
+    <button class="notif-mark" onclick="markAllRead()">Mark all as read</button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">🎓 Placement Cell Portal</span>
+      <h1>Find Your <em>Opportunity</em><br>Start Your Career</h1>
+      <p>Browse internships and part-time jobs from top companies. Apply online, track your application, and connect with the placement team — all in one place.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('opportunities',null)">Browse Jobs →</button>
+        <button class="btn-outline" onclick="showPage('forum',null)">Ask a Doubt</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Opportunities</div></div>
+        <div class="stat"><div class="stat-num">45+</div><div class="stat-label">Companies</div></div>
+        <div class="stat"><div class="stat-num">800+</div><div class="stat-label">Students Placed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="section-inner">
+      <p class="section-tag">What we offer</p>
+      <h2 class="section-title">Everything you need,<br>in one portal</h2>
+      <p class="section-sub">Your college placement portal built to connect students with real opportunities, fast.</p>
+      <div class="cards-grid">
+        <div class="feature-card" onclick="showPage('opportunities',null)">
+          <div class="feat-icon">💼</div>
+          <h3>Browse Jobs</h3>
+          <p>Explore internships and part-time roles from verified companies hiring from our campus right now.</p>
+          <span class="feat-arrow">Browse opportunities →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('apply',null)">
+          <div class="feat-icon">📋</div>
+          <h3>Apply Online</h3>
+          <p>Submit your application with resume in minutes. No more physical forms or office visits required.</p>
+          <span class="feat-arrow">Start applying →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('forum',null)">
+          <div class="feat-icon">💬</div>
+          <h3>Ask Doubts</h3>
+          <p>Have questions about placements, eligibility, or the process? Post in our forum and get answers.</p>
+          <span class="feat-arrow">Visit forum →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('tracker',null)">
+          <div class="feat-icon">📊</div>
+          <h3>Track Applications</h3>
+          <p>View all your submitted applications and track their status in real time — from submitted to selected.</p>
+          <span class="feat-arrow">View tracker →</span>
+        </div>
+        <div class="feature-card" onclick="toggleNotif()">
+          <div class="feat-icon">🔔</div>
+          <h3>Notifications</h3>
+          <p>Get instant alerts when new jobs are posted, deadlines approach, or your application status changes.</p>
+          <span class="feat-arrow">View alerts →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('employer',null)">
+          <div class="feat-icon">🏢</div>
+          <h3>Employer Dashboard</h3>
+          <p>Companies can log in, post new jobs directly, and review & shortlist student applications in one place.</p>
+          <span class="feat-arrow">Employer login →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo">Campus<span style="color:rgba(255,255,255,0.6)">Edge</span></span>
+          <p>Official placement portal of Easwari Engineering College. Connecting students with careers since 2010.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home',null);return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('opportunities',null);return false;">Opportunities</a></li>
+            <li><a href="#" onclick="showPage('apply',null);return false;">Apply Now</a></li>
+            <li><a href="#" onclick="showPage('forum',null);return false;">Forum</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">📧 placements@eec.ac.in</a></li>
+            <li><a href="#">📞 044 - 2345 6789</a></li>
+            <li><a href="#">📍 Chennai, Tamil Nadu</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CampusEdge — Easwari Engineering College</p>
+        <p>Made with ❤️ for students</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== OPPORTUNITIES PAGE ===== -->
+<div class="page" id="page-opportunities">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="back-arrow" onclick="showPage('home',null)"><span>←</span> Back to Home</button>
+      <h1>Available Opportunities</h1>
+      <p>Explore the latest internships and part-time jobs open for applications</p>
+    </div>
+  </div>
+  <div class="opp-content">
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by role or company..." oninput="applySearch()"/>
+      </div>
+      <select class="search-select" id="filterType" onchange="applySearch()">
+        <option value="all">All Types</option>
+        <option value="internship">Internship</option>
+        <option value="part-time">Part-time</option>
+      </select>
+      <select class="search-select" id="filterStipend" onchange="applySearch()">
+        <option value="all">Any Stipend</option>
+        <option value="10000">₹10,000+</option>
+        <option value="15000">₹15,000+</option>
+        <option value="20000">₹20,000+</option>
+      </select>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2025 CampusEdge — Easwari Engineering College</p>
+        <p>📧 placements@eec.ac.in &nbsp;|&nbsp; 📞 044 - 2345 6789</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== APPLICATION FORM PAGE ===== -->
+<div class="page" id="page-apply">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="back-arrow" onclick="showPage('opportunities',null)"><span>←</span> Back to Opportunities</button>
+      <h1>Apply for Opportunity</h1>
+      <p>Fill in your details and submit your application. We'll get back to you within 3 working days.</p>
+    </div>
+  </div>
+  <div class="form-content">
+    <div class="form-card">
+      <p class="form-section-title">Personal Information</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span>*</span></label>
+          <input type="text" id="f-name" placeholder="e.g. Arun Kumar"/>
+          <p class="error-msg" id="err-name">Please enter your name</p>
+        </div>
+        <div class="form-group">
+          <label>Email Address <span>*</span></label>
+          <input type="email" id="f-email" placeholder="you@example.com"/>
+          <p class="error-msg" id="err-email">Please enter a valid email</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number <span>*</span></label>
+          <input type="tel" id="f-phone" placeholder="10-digit mobile number"/>
+          <p class="error-msg" id="err-phone">Please enter your phone number</p>
+        </div>
+        <div class="form-group">
+          <label>College ID <span>*</span></label>
+          <input type="text" id="f-id" placeholder="e.g. 22CS045"/>
+          <p class="error-msg" id="err-id">Please enter your college ID</p>
+        </div>
+      </div>
+
+      <p class="form-section-title">Academic Details</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Department <span>*</span></label>
+          <select id="f-dept">
+            <option value="">Select department</option>
+            <option>Computer Science & Engineering</option>
+            <option>Information Technology</option>
+            <option>Electronics & Communication</option>
+            <option>Electrical Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+          </select>
+          <p class="error-msg" id="err-dept">Please select your department</p>
+        </div>
+        <div class="form-group">
+          <label>Year of Study <span>*</span></label>
+          <select id="f-year">
+            <option value="">Select year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+          <p class="error-msg" id="err-year">Please select your year</p>
+        </div>
+      </div>
+
+      <p class="form-section-title">Application Details</p>
+      <div class="form-group">
+        <label>Job Role Applying For <span>*</span></label>
+        <select id="f-role">
+          <option value="">Select a role</option>
+          <option>Engineering Design Intern — BuildTech Solutions</option>
+          <option>AI/ML Intern — NeuralNest AI</option>
+          <option>Data & Product Engineer — DataPilot</option>
+          <option>Frontend Developer Intern — PixelCraft Labs</option>
+          <option>Blockchain Developer Intern — ChainWorks</option>
+          <option>Full Stack Developer Intern — StackForge</option>
+          <option>Software Developer Intern — TechCorp India</option>
+          <option>Data Analyst Intern — DataWorks</option>
+          <option>Backend Developer Intern — CloudSoft</option>
+          <option>Content Writer (Part-time) — MediaHub</option>
+          <option>Campus Ambassador (Part-time) — EduStart</option>
+          <option>UI/UX Designer (Part-time) — FreelanceHub</option>
+        </select>
+        <p class="error-msg" id="err-role">Please select a role</p>
+      </div>
+      <div class="form-group">
+        <label>Resume Link <span>*</span></label>
+        <input type="url" id="f-resume" placeholder="Paste your Google Drive, LinkedIn or GitHub link"/>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:4px;">
+          📌 Accepted links: Google Drive resume link / LinkedIn profile / GitHub profile
+        </p>
+        <p class="error-msg" id="err-resume">Please paste your resume link</p>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Submit Application</button>
+
+      <div class="success-msg" id="successMsg">
+        <div style="font-size:2rem;margin-bottom:0.5rem">✅</div>
+        <h3>Application Submitted!</h3>
+        <p>Thank you! The placement team will review your application and contact you within 3 working days.</p>
+        <p id="redirectCountdown" style="margin-top:0.75rem;font-size:0.85rem;color:#047857;font-weight:600;">Redirecting to My Applications in 3 seconds...</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2025 CampusEdge — Easwari Engineering College</p>
+        <p>📧 placements@eec.ac.in</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== FORUM PAGE ===== -->
+<div class="page" id="page-forum">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="back-arrow" onclick="showPage('home',null)"><span>←</span> Back to Home</button>
+      <h1>Doubt Clearing Forum</h1>
+      <p>Find answers to common placement questions or post your own doubt below</p>
+    </div>
+  </div>
+  <div class="forum-content">
+    <div class="forum-qa" id="forumQA"></div>
+    <div class="post-question">
+      <h3>Post a New Question</h3>
+      <p>Can't find your answer above? Ask the placement team or fellow students.</p>
+      <textarea id="newQuestion" placeholder="Type your question here... e.g. What is the minimum CGPA required for TCS?"></textarea>
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <button class="post-btn" onclick="postQuestion()">Post Question</button>
+        <span style="font-size:0.82rem;color:var(--muted)">Answers are usually provided within 24 hours</span>
+      </div>
+      <div class="posted-questions" id="postedQuestions"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2025 CampusEdge — Easwari Engineering College</p>
+        <p>📧 placements@eec.ac.in</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== TRACKER PAGE ===== -->
+<div class="page" id="page-tracker">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="back-arrow" onclick="showPage('home',null)"><span>←</span> Back to Home</button>
+      <h1>My Applications</h1>
+      <p>Track the status of all your submitted applications in real time</p>
+    </div>
+  </div>
+  <div class="tracker-content">
+
+    <div class="tracker-steps">
+      <div class="step-item">
+        <div class="step-circle done">✓</div>
+        <div class="step-label done">Submitted</div>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step-item">
+        <div class="step-circle active">2</div>
+        <div class="step-label active">Under Review</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item">
+        <div class="step-circle">3</div>
+        <div class="step-label">Shortlisted</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item">
+        <div class="step-circle">4</div>
+        <div class="step-label">Interview</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item">
+        <div class="step-circle">5</div>
+        <div class="step-label">Selected</div>
+      </div>
+    </div>
+
+    <div class="tracker-summary" id="trackerSummary"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem;">
+      <h2 style="font-size:1.1rem;font-weight:700;">Application History</h2>
+      <div style="display:flex;gap:0.75rem;">
+        <button class="clear-btn" style="border-color:var(--blue);color:var(--blue);" onclick="printApplications()">🖨️ Print / Download</button>
+        <button class="clear-btn" onclick="clearApplications()">🗑 Clear All</button>
+      </div>
+    </div>
+
+    <div id="trackerEmpty" class="tracker-empty" style="display:none;">
+      <div class="empty-icon">📭</div>
+      <h3>No applications yet</h3>
+      <p>You haven't submitted any applications. Browse opportunities and apply to get started!</p>
+      <button class="btn-primary" style="background:var(--blue);color:#fff;border:none;cursor:pointer;" onclick="showPage('opportunities',null)">Browse Opportunities →</button>
+    </div>
+
+    <div id="trackerTableWrap" style="display:none;overflow-x:auto;">
+      <table class="tracker-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Role & Company</th>
+            <th>Submitted On</th>
+            <th>Applicant</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="trackerBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2025 CampusEdge — Easwari Engineering College</p>
+        <p>📧 placements@eec.ac.in</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== EMPLOYER DASHBOARD ===== -->
+<div class="page" id="page-employer">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <button class="back-arrow" onclick="showPage('home',null)"><span>←</span> Back to Home</button>
+      <h1>Employer Dashboard</h1>
+      <p>Post new jobs, review student applications and manage your hiring pipeline</p>
+    </div>
+  </div>
+  <div class="dash-content">
+
+    <!-- LOGIN FORM -->
+    <div class="dash-login" id="dashLogin">
+      <h2>Employer Login</h2>
+      <p>Sign in to access your dashboard and manage applications</p>
+      <div class="form-group">
+        <label>Company Email <span>*</span></label>
+        <input type="email" id="emp-email" placeholder="hr@yourcompany.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password <span>*</span></label>
+        <input type="password" id="emp-pass" placeholder="Enter your password"/>
+      </div>
+      <p class="error-msg" id="emp-err" style="display:none;margin-bottom:0.75rem;">Invalid credentials.</p>
+      <button class="submit-btn" onclick="empLogin()">Login to Dashboard</button>
+    </div>
+
+    <!-- DASHBOARD MAIN -->
+    <div class="dash-main" id="dashMain">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h2 style="font-size:1.2rem;font-weight:700;" id="empWelcome">Welcome back!</h2>
+          <p style="color:var(--muted);font-size:0.88rem;">Easwari Engineering College Placement Portal</p>
+        </div>
+        <button class="dash-logout" onclick="empLogout()">Logout</button>
+      </div>
+
+      <div class="dash-stats" id="dashStats"></div>
+
+      <!-- POST NEW JOB -->
+      <div class="dash-section">
+        <div class="dash-section-head">
+          <h3>➕ Post a New Job</h3>
+        </div>
+        <div class="post-job-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Job Title <span>*</span></label>
+              <input type="text" id="pj-title" placeholder="e.g. React Developer Intern"/>
+            </div>
+            <div class="form-group">
+              <label>Type <span>*</span></label>
+              <select id="pj-type">
+                <option value="">Select</option>
+                <option value="internship">Internship</option>
+                <option value="part-time">Part-time</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Duration</label>
+              <input type="text" id="pj-duration" placeholder="e.g. 3 months"/>
+            </div>
+            <div class="form-group">
+              <label>Stipend / Month</label>
+              <input type="text" id="pj-stipend" placeholder="e.g. ₹15,000"/>
+            </div>
+          </div>
+          <button class="submit-btn" style="max-width:200px;" onclick="postJob()">Post Job</button>
+          <p id="postJobMsg" style="display:none;color:#16A34A;font-size:0.88rem;margin-top:0.75rem;font-weight:500;">✅ Job posted successfully!</p>
+        </div>
+      </div>
+
+      <!-- APPLICANTS TABLE -->
+      <div class="dash-section">
+        <div class="dash-section-head">
+          <h3>📋 Student Applications</h3>
+          <span style="font-size:0.82rem;color:var(--muted);" id="appCount"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Applied On</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashAppBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- POSTED JOBS TABLE -->
+      <div class="dash-section">
+        <div class="dash-section-head">
+          <h3>💼 Your Posted Jobs</h3>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Role</th><th>Type</th><th>Duration</th><th>Stipend</th><th>Posted</th></tr>
+            </thead>
+            <tbody id="postedJobsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2025 CampusEdge — Easwari Engineering College</p>
+        <p>📧 placements@eec.ac.in</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/forum.js"></script>
+<script src="js/apply.js"></script>
+<script src="js/tracker.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/employer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

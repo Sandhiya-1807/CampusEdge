@@ -1,0 +1,27 @@
+/* employer.css: Employer login and dashboard */
+.dash-content{padding:48px 5%;max-width:1100px;margin:0 auto;}
+.dash-login{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;max-width:440px;margin:0 auto;box-shadow:var(--shadow);}
+.dash-login h2{font-size:1.3rem;font-weight:700;margin-bottom:0.4rem;}
+.dash-login p{color:var(--muted);font-size:0.88rem;margin-bottom:1.75rem;}
+.dash-main{display:none;}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.dash-stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+.dash-stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--blue);}
+.dash-stat-label{font-size:0.8rem;color:var(--muted);margin-top:4px;}
+.dash-section{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:2rem;}
+.dash-section-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.dash-section-head h3{font-size:1rem;font-weight:700;}
+.dash-table{width:100%;border-collapse:collapse;}
+.dash-table th{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);padding:10px 16px;text-align:left;background:var(--off);}
+.dash-table td{padding:12px 16px;font-size:0.88rem;border-bottom:1px solid var(--border);}
+.dash-table tr:last-child td{border-bottom:none;}
+.dash-table tr:hover td{background:var(--off);}
+.action-btn{padding:5px 14px;border-radius:50px;font-size:0.78rem;font-weight:600;cursor:pointer;border:1.5px solid;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.action-approve{border-color:#16A34A;color:#16A34A;background:transparent;}
+.action-approve:hover{background:#DCFCE7;}
+.action-reject{border-color:#E02424;color:#E02424;background:transparent;}
+.action-reject:hover{background:#FEF2F2;}
+.post-job-form{padding:1.5rem;}
+.post-job-form .form-row{margin-bottom:0;}
+.dash-logout{padding:7px 18px;border:1.5px solid var(--border);background:transparent;color:var(--muted);border-radius:50px;font-size:0.82rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.dash-logout:hover{border-color:#E02424;color:#E02424;}
